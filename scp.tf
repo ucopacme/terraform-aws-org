@@ -212,26 +212,7 @@ resource "aws_organizations_policy" "US" {
                     ]
                 },
                 "ArnNotLike": {
-                    "aws:PrincipalARN": [
-                        "arn:aws:iam::*:role/AWSCloudFormationStackSetExecutionRole",
-                        "arn:aws:iam::*:role/CloudCustodian*",
-                        "arn:aws:iam::*:role/DatadogIntegrationRole",
-                        "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/us-west-2/AWSReservedSSO_finops_*",
-                        "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/us-west-2/AWSReservedSSO_full_*",
-                        "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/us-west-2/AWSReservedSSO_ro_*",
-                        "arn:aws:iam::*:role/aws-reserved/sso.amazonaws.com/us-west-2/AWSReservedSSO_rw_*",
-                        "arn:aws:iam::*:role/awsauth/service/guardduty/ManageGuardDuty*",
-                        "arn:aws:iam::074589347111:role/ScalrIntegrationRole",
-                        "arn:aws:iam::074589347111:role/service-role/*",
-                        "arn:aws:iam::074589347111:role/aws-service-role/*",
-                        "arn:aws:iam::229341609947:user/awsauth/*",
-                        "arn:aws:iam::280181752709:role/awsauth/fdw-prodRO",
-                        "arn:aws:iam::497286016891:role/aws-serverless-repository-StandardRedirectsForClou-12P1MJZ9MXH6Y",
-                        "arn:aws:iam::613074250484:role/awsauth/fdw-devRO",
-                        "arn:aws:iam::944706592399:role/MaillerRole",
-                        "arn:aws:iam::400953388337:role/pdf-accessibility*",
-                        "arn:aws:iam::944706592399:role/pdf-accessibility*"
-                    ]
+                    "aws:PrincipalARN": ${jsonencode(local.region_exempt_principals)}
                 }
             },
             "Effect": "Deny",

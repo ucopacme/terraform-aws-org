@@ -16,6 +16,12 @@ variable "accounts" {
   )
 }
 
+variable "region_exempt_principals" {
+  type        = list(string)
+  default     = []
+  description = "Additional principal ARNs (account-specific) exempt from the us-east-2 and us-west-1 deny in the regions SCP. Appended to the generic exemptions defined in locals.tf."
+}
+
 variable "name" {
   description = "Resource name"
   type        = string
